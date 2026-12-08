@@ -1,18 +1,19 @@
-etudiants=[]
-def ajouter_etudiants(nom,notes):
+etudiants = []
+
+def ajouter_etudiants(nom, notes):
     if not nom.strip():
         raise ValueError("Le nom ne peut pas etre vide")
 
     if not notes:
-            raise ValueError("L'etudiant doit avoir au moins une note")
-    if notes <0 or notes>20 :
-        #if any(note<0 or note>20 for note in notes)
-        raise ValueError('Les notes doivent etre comprises entre 0 et 20')
+        raise ValueError("L'etudiant doit avoir au moins une note")
+    if any(note < 0 or note > 20 for note in notes):
+        raise ValueError("Les notes doivent etre comprises entre 0 et 20")
+
     nouvel_etudiant = {
-        'id': max([i['id'] for i in etudiants],default=0)+1, 
-        'nom': nom,
-        'notes': notes    
-        }
+        "id": max([i["id"] for i in etudiants], default=0) + 1,
+        "nom": nom,
+        "notes": notes,
+    }
     etudiants.append(nouvel_etudiant)
     return nouvel_etudiant
 

@@ -9,7 +9,7 @@ def test_ajout():
     etudiant = ajouter_etudiants('Aminata',[12,15,16])
     assert etudiant ['nom']=='Aminata'
     assert etudiant ['notes']==[12,15,16]
-    assert etudiant ['id']=='1'
+    assert etudiant ['id']== 1
 
 def test_recherche():
     ajouter_etudiants('Moussa',[14,16])
